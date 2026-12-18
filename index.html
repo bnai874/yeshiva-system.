@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ניהול פנימייה – ישיבת עלי</title><link rel="stylesheet" href="styles.css">
 </head><body>
-<header><div><div class="eyebrow">מערכת ניהול פנימייה</div><h1>ישיבת בני דוד – עלי</h1><p>לוח בקרה · גרסת הדגמה</p></div><div class="status">● סביבת הדגמה</div></header>
+<header><div><div class="eyebrow">מערכת ניהול פנימייה</div><h1>ישיבת בני דוד – עלי</h1><p>לוח בקרה · גרסת הדגמה</p></div><div class="status" id="connectionStatus">● מתחבר למסד הנתונים…</div></header>
 <main>
 <section class="stats"><article><span>מקומות בפנימייה</span><strong>224</strong></article><article><span>תפוסים</span><strong id="occupied">168</strong></article><article><span>מקומות פנויים</span><strong id="free">56</strong></article><article><span>תלמידים מחוץ לישיבה</span><strong id="away">0 / 30</strong></article></section>
 <nav><button class="tab active" data-tab="rooms">חדרים</button><button class="tab" data-tab="leaves">יציאות</button><button class="tab" data-tab="chat">סימולטור WhatsApp</button></nav>
-<section id="rooms" class="panel"><div class="section-head"><div><h2>תפוסת חדרים</h2><p>28 חדרים · 8 מקומות בכל חדר</p></div><button id="reset" class="light">איפוס נתוני הדגמה</button></div><div id="roomGrid" class="room-grid"></div></section>
+<section id="rooms" class="panel"><div class="section-head"><div><h2>תפוסת חדרים</h2><p>28 חדרים · הנתונים נטענים מ־Supabase</p></div><button id="refreshRooms" class="light">רענון נתונים</button></div><p id="roomConnectionError" class="message"></p><div id="roomGrid" class="room-grid"></div></section>
 <section id="leaves" class="panel hidden"><div class="section-head"><div><h2>ניהול יציאות</h2><p>בדיקת מכסה של עד 30 תלמידים מחוץ לישיבה בו־זמנית</p></div></div><form id="leaveForm" class="form"><label>שם התלמיד<input id="student" required placeholder="שם מלא"></label><label>שיעור<select id="grade"><option>א׳</option><option>ב׳</option><option>ג׳</option><option>ד׳ ומעלה</option></select></label><label>יציאה מתאריך<input id="from" type="date" required></label><label>חזרה בתאריך<input id="to" type="date" required></label><button>רישום יציאה</button></form><p id="leaveMessage" class="message"></p><div id="leaveList"></div></section>
 <section id="chat" class="panel hidden"><div class="section-head"><div><h2>סימולטור WhatsApp</h2><p>תרגול שיחה בלבד – לא נשלחות הודעות אמיתיות</p></div></div><div class="phone"><div class="phone-head">WhatsApp · הדגמה</div><div id="messages" class="messages"><div class="bubble bot">שלום! הגעת למערכת הישיבה. כתוב: חדרים, יציאה או עזרה.</div></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="כתוב הודעה..." autocomplete="off"><button>שליחה</button></form></div></section>
-<footer>הדגמה בלבד: הנתונים נשמרים בדפדפן הזה ואינם משותפים למשתמשים אחרים. אין עדיין חיבור ל־WhatsApp או למסד נתונים.</footer>
+<footer>החדרים נטענים ממסד נתונים משותף ב־Supabase (צפייה בלבד). דיווחי יציאה וסימולטור WhatsApp עדיין נשמרים בדפדפן הזה בלבד. אין שליחת הודעות WhatsApp אמיתיות.</footer>
 </main><script src="app.js"></script></body></html>
